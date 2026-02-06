@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Məcidin 18 Yaş Ad Günü Kartı</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --gold: #fdcb6e;
+            --dark: #2d3436;
+            --light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .birthday-card {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--gold);
+        }
+
+        .birthday-card:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--gold));
+            z-index: -1;
+            border-radius: 30px;
+            animation: borderGlow 3s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .special-name {
+            color: var(--accent);
+            font-weight: 900;
+            display: block;
+            font-size: 2.5rem;
+            margin: 10px 0;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        .age-display {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin: 20px 0;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+            position: relative;
+            display: inline-block;
+        }
+
+        .age-display:after {
+            content: 'YAŞ';
+            position: absolute;
+            top: -10px;
+            right: -30px;
+            background: var(--accent);
+            color: white;
+            font-size: 1.2rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        /* Tort Tasarımı */
+        .cake-container {
+            position: relative;
+            height: 250px;
+            margin: 30px auto;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .cake {
+            position: relative;
+            width: 250px;
+            height: 150px;
+        }
+
+        .cake-layer {
+            position: absolute;
+            border-radius: 10px;
+            box-shadow: 
+                inset 0 5px 15px rgba(255,255,255,0.5),
+                inset 0 -5px 15px rgba(0,0,0,0.2),
+                0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .layer-bottom {
+            width: 250px;
+            height: 60px;
+            background: linear-gradient(to right, #ff7675, #fd79a8);
+            bottom: 0;
+            left: 0;
+        }
+
+        .layer-middle {
+            width: 200px;
+            height: 50px;
+            background: linear-gradient(to right, #74b9ff, #0984e3);
+            bottom: 60px;
+            left: 25px;
+        }
+
+        .layer-top {
+            width: 150px;
+            height: 40px;
+            background: linear-gradient(to right, #55efc4, #00b894);
+            bottom: 110px;
+            left: 50px;
+            border-radius: 50% 50% 10px 10px;
+        }
+
+        /* Mumlar - Tortun tam üzerinde */
+        .candles {
+            position: absolute;
+            bottom: 160px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            z-index: 10;
+        }
+
+        .candle {
+            width: 20px;
+            height: 80px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: inset 3px 0 10px rgba(255,255,255,0.5);
+        }
+
+        .candle:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 15px;
+            background: var(--secondary);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .flame {
+            width: 25px;
+            height: 50px;
+            background: linear-gradient(to bottom, #ffff00, #ff9f00, #ff3838);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -55px;
+            left: -2.5px;
+            animation: flicker 0.8s infinite alternate;
+            box-shadow: 0 0 30px 15px rgba(255, 239, 0, 0.6);
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05, 0.95); }
+        }
+
+        .candle.out {
+            opacity: 0.3;
+            transform: scale(0.9);
+            filter: grayscale(50%);
+        }
+
+        .candle.out .flame {
+            display: none;
+        }
+
+        .instructions {
+            margin: 20px 0;
+            color: var(--dark);
+            font-size: 1.1rem;
+            background: rgba(108, 92, 231, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .hidden-message {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(253, 121, 168, 0.1));
+            border-left: 4px solid var(--primary);
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 15px;
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden-message h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .hidden-message p {
+            color: var(--dark);
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .completed-message {
+            color: var(--accent);
+            font-weight: 700;
+            margin-top: 15px;
+            display: none;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Mobil için responsive tasarım */
+        @media (max-width: 600px) {
+            .birthday-card {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .special-name {
+                font-size: 2rem;
+            }
+            
+            .age-display {
+                font-size: 4rem;
+            }
+            
+            .cake {
+                width: 200px;
+            }
+            
+            .layer-bottom {
+                width: 200px;
+                height: 50px;
+            }
+            
+            .layer-middle {
+                width: 160px;
+                height: 40px;
+                left: 20px;
+            }
+            
+            .layer-top {
+                width: 120px;
+                height: 35px;
+                left: 40px;
+                bottom: 90px;
+            }
+            
+            .candles {
+                bottom: 140px;
+                gap: 30px;
+            }
+            
+            .candle {
+                width: 16px;
+                height: 70px;
+            }
+            
+            .flame {
+                width: 20px;
+                height: 40px;
+                top: -45px;
+                left: -2px;
+            }
+            
+            .candles {
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .cake {
+                width: 180px;
+            }
+            
+            .layer-bottom {
+                width: 180px;
+            }
+            
+            .layer-middle {
+                width: 140px;
+                left: 20px;
+            }
+            
+            .layer-top {
+                width: 100px;
+                left: 40px;
+            }
+            
+            .candles {
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .candles {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="birthday-card">
+        <h1>Ad Günün Mübarək</h1>
+        <span class="special-name">Məcid!</span>
+        
+        <div class="age-display">18</div>
+        
+        <div class="cake-container">
+            <div class="cake">
+                <div class="cake-layer layer-bottom"></div>
+                <div class="cake-layer layer-middle"></div>
+                <div class="cake-layer layer-top"></div>
+                
+                <div class="candles" id="candles">
+                    <!-- 3 mum buraya eklenecek -->
+                </div>
+            </div>
+        </div>
+        
+        <p class="instructions">
+            <i class="fas fa-mouse-pointer"></i> 3 şamı da söndürmək üçün üzərinə klikləyin
+        </p>
+        
+        <div class="completed-message" id="completedMessage">
+            <i class="fas fa-check-circle"></i> Təbriklər! Bütün şamları söndürdünüz!
+        </div>
+        
+        <div class="hidden-message" id="hiddenMessage">
+            <h3><i class="fas fa-gift"></i> Məcid Üçün Xüsusi Mesaj</h3>
+            <p>
+                Səni çox sevirik, Məcid! 18 yaşın mübarək! 
+                Artıq böyük bir yetkinsən. Qarşına çıxan bütün fürsətlərdən 
+                yaxşı istifadə et və həyatını gözəl yaşa. Səninlə fəxr edirik!
+            </p>
+        </div>
+        
+        <div class="footer">
+            Məcidin 18 yaş ad günü üçün xüsusi hazırlanmış kart ❤️
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const candlesContainer = document.getElementById('candles');
+            const hiddenMessage = document.getElementById('hiddenMessage');
+            const completedMessage = document.getElementById('completedMessage');
+            
+            let candlesBlown = 0;
+            const totalCandles = 3;
+            
+            // 3 mum oluştur
+            for(let i = 0; i < totalCandles; i++) {
+                const candle = document.createElement('div');
+                candle.className = 'candle';
+                candle.dataset.id = i;
+                
+                const flame = document.createElement('div');
+                flame.className = 'flame';
+                
+                candle.appendChild(flame);
+                candlesContainer.appendChild(candle);
+                
+                // Mum tıklama olayı
+                candle.addEventListener('click', function() {
+                    if(!candle.classList.contains('out')) {
+                        candle.classList.add('out');
+                        candlesBlown++;
+                        
+                        // Tüm mumlar söndürüldü mü kontrol et
+                        if(candlesBlown === totalCandles) {
+                            completedMessage.style.display = 'block';
+                            
+                            // Mesajı göster
+                            setTimeout(() => {
+                                hiddenMessage.style.display = 'block';
+                                hiddenMessage.scrollIntoView({ 
+                                    behavior: 'smooth', 
+                                    block: 'center'
+                                });
+                                
+                                // Konfeti efekti
+                                createConfetti();
+                            }, 1000);
+                        }
+                    }
+                });
+            }
+            
+            // Konfeti efekti fonksiyonu
+            function createConfetti() {
+                const colors = ['#6c5ce7', '#fd79a8', '#fdcb6e', '#00b894', '#0984e3'];
+                
+                for(let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.top = '0';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animasyon
+                    const animation = confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: 2000 + Math.random() * 1000,
+                        easing: 'cubic-bezier(0.1, 0.8, 0.9, 1)'
+                    });
+                    
+                    animation.onfinish = () => confetti.remove();
+                }
+            }
+            
+            // Sayfa yüklendiğinde mumları göster
+            setTimeout(() => {
+                document.querySelectorAll('.candle').forEach((candle, index) => {
+                    setTimeout(() => {
+                        candle.style.opacity = '1';
+                        candle.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html>
